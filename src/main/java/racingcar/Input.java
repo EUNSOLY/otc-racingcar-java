@@ -19,7 +19,18 @@ public class Input {
         String userInputCarNames = sc.nextLine();// 한 줄 읽기
         this.carNames = userInputCarNames.replace(" ", "").split(","); // 공백 제거 후
 
+        for (String name : this.carNames) {
+            if (name.length() > 5) {
+                throw new IllegalArgumentException("자동차 이름은 5글자 이하만 가능합니다.");
+            }
+        }
+
         System.out.println("시도할 회수는 몇회인가요?");
-        playCount = sc.nextInt();// int 읽기
+        String userInputCount =sc.nextLine() ;
+        if(userInputCount.matches("\\d")){
+            playCount = Integer.parseInt(userInputCount);
+        }else{
+            throw new IllegalArgumentException("시도 회수는 숫자로만 입력해주세요.");
+        }
     }
 }
