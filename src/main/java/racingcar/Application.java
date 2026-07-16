@@ -1,22 +1,21 @@
 package racingcar;
 
-import java.util.ArrayList;
+import java.util.List;
 
 public class Application {
     public static void main(String[] args) {
         // TODO: 프로그램 구현
-        Input userInput = new Input();
+        Input gameInfo = new Input();
         // 1. 사용자에게 자동차 이름들과 몇번(n) 게임을 실행할 지 입력을 받는다.
-        userInput.userInput();
-        String[] carNames = userInput.getCarNames();
-        int playCount = userInput.getPlayCount();
+        gameInfo.userInput();
+
+        List<String> carNames = gameInfo.getCarNames();
+        int playCount = gameInfo.getPlayCount();
 
         // 2. 자동차 리스트를 생성한다.
-        ArrayList<Car> cars = new ArrayList<>();
-        for(String name : carNames){
-            Car c = new Car(name,0);
-            cars.add(c);
-        }
+        List<Car> cars = carNames.stream()
+                .map(name->new Car(name,0))
+                .toList();
 
         // 3. 입력한 값을 토대로 Player 객체를 생성한다.
         Player player = new Player(cars,playCount);// (자동차 인스턴스, 실행횟수를 생성 시 고정값으로 적용)

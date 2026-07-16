@@ -14,19 +14,16 @@ public class Car {
     private int count;
 
     public void going(){
-        count++;
+        this.count++;
     }
 
     public String render(){
-        if(count == 0){
+        if(this.count == 0){
             return this.name + " : ";
         }else{
             String str = "-";
-            String resultCount = str.repeat(count);
-            return name + " : " + resultCount;
+            String resultCount = str.repeat(this.count);
+            return this.name + " : " + resultCount;
         }
     };
-
-
-
 }
