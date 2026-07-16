@@ -1,6 +1,5 @@
 package racingcar;
 
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 
@@ -25,12 +24,7 @@ public class Player {
             for(Car c : cars){
                 int randomValue = random.nextInt(9); // 0 ~ 9 까지의 무작위 int 값 리턴
                 if(randomValue >=4) {
-                    if(c.getCount() != 0){
-                        System.out.println(c.render());
-                    }else{
-                        System.out.println(c.emptyRender());
-                    }
-
+                    System.out.println(c.render());
                     continue;
                 }
                 c.going();

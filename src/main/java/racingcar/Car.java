@@ -18,14 +18,15 @@ public class Car {
     }
 
     public String render(){
-        String str = "-";
-        String resultCount = str.repeat(count);
-        return name + " : " + resultCount;
+        if(count == 0){
+            return this.name + " : ";
+        }else{
+            String str = "-";
+            String resultCount = str.repeat(count);
+            return name + " : " + resultCount;
+        }
     };
 
-    public String emptyRender(){
-        return this.name + " : ";
-    }
 
 
 }
