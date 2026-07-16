@@ -2,6 +2,7 @@ package racingcar;
 
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import camp.nextstep.edu.missionutils.Randoms;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -20,9 +21,9 @@ public class Player {
     // 조건. 랜덤값이 4이상이면 자동차 전진
     public void gamePlay(){
         for(int i =0; i < playCount; i++){
-            System.out.println("게임 " + (i+1) + "회차");
+//            System.out.println("게임 " + (i+1) + "회차");
             for(Car c : cars){
-                int randomValue = random.nextInt(9); // 0 ~ 9 까지의 무작위 int 값 리턴
+                int randomValue = Randoms.pickNumberInRange(0, 9);; // 0 ~ 9 까지의 무작위 int 값 리턴
                 if(randomValue >=4) {
                     System.out.println(c.render());
                     continue;
