@@ -15,10 +15,11 @@ public class Input {
     private int playCount;
 
     public void userInput (){
+        System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분");
+        String userInputCarNames = sc.nextLine();// 한 줄 읽기
+        this.carNames = userInputCarNames.replace(" ", "").split(","); // 공백 제거 후
 
-    }
-
-    public String[] getCars() {
-        return new String[]{};
+        System.out.println("시도할 회수는 몇회인가요?");
+        playCount = sc.nextInt();// int 읽기
     }
 }
