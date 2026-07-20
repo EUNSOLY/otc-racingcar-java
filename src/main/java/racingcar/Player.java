@@ -26,10 +26,8 @@ public class Player {
             for(Car c : cars){
                 int randomValue = Randoms.pickNumberInRange(0, 9);; // 0 ~ 9 까지의 무작위 int 값 리턴
                 if(randomValue >=4) {
-                    System.out.println(c.render());
-                    continue;
+                    c.going();
                 }
-                c.going();
                 System.out.println(c.render());
             }
             System.out.println(" ");
