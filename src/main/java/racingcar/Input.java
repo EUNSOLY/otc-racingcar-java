@@ -18,12 +18,11 @@ public class Input {
         GameRequestDto.GameRequestDtoBuilder gameRequestDtoBuilder = GameRequestDto.builder();
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분");
         String userInputCarNames = Console.readLine();// 줄 바꿈 문자를 제외 나머지 부분 반환
-        gameRequestDtoBuilder.cars(userInputCarNames);
-//
+        gameRequestDtoBuilder = gameRequestDtoBuilder.cars(userInputCarNames);
+
         System.out.println("시도할 회수는 몇회인가요?");
         String userInputCount = Console.readLine();
-
-        gameRequestDtoBuilder.playCount(userInputCount);
+        gameRequestDtoBuilder = gameRequestDtoBuilder.playCount(userInputCount);
 
         return gameRequestDtoBuilder.build();
     }

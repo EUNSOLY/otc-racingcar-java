@@ -3,6 +3,7 @@ package racingcar;
 import camp.nextstep.edu.missionutils.Randoms;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.ToString;
 
 // 1. 자동차 클레스 필드와 메서드 정의
 // 자동차에 관련 된 것만 책임 질 수 있도록 생각하기
@@ -10,6 +11,7 @@ import lombok.Getter;
 // 메서드 : 전진, 스탑(?)
 @AllArgsConstructor
 @Getter
+@ToString
 public class Car {
     private final String name;
     private int count;
@@ -23,17 +25,5 @@ public class Car {
         if(randomValue >=4) {
             this.going();
         }
-
-        System.out.println(this.render());
     }
-
-    public String render(){
-        if(this.count == 0){
-            return this.name + " : ";
-        }else{
-            String str = "-";
-            String resultCount = str.repeat(this.count);
-            return this.name + " : " + resultCount;
-        }
-    };
 }
