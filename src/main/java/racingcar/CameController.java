@@ -13,26 +13,18 @@ import java.util.stream.Collectors;
 // 메서드 :  도출, 자동자 전진 실행여부, 우승자 구하기
 @RequiredArgsConstructor
 @Getter
-public class Player {
+public class CameController {
     private final Random random = new Random();
-    private final List<Car> cars;
-    private final int playCount;
-
 
     // 조건. 랜덤값이 4이상이면 자동차 전진
-    public void gamePlay(){
+    public gameResponeDto gamePlay(GameRequestDto gameRequestDto){
         for(int i =0; i < playCount; i++){
 //            System.out.println("게임 " + (i+1) + "회차");
             for(Car c : cars){
-                int randomValue = Randoms.pickNumberInRange(0, 9);; // 0 ~ 9 까지의 무작위 int 값 리턴
-                if(randomValue >=4) {
-                    c.going();
-                }
-                System.out.println(c.render());
+                c.randomGoing();
             }
             System.out.println(" ");
         }
-
     }
 
     // 요구사항. 제일 많이 전진한 자동차명을 반환한다. (다중가능)

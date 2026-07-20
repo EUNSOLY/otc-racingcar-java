@@ -1,5 +1,6 @@
 package racingcar;
 
+import camp.nextstep.edu.missionutils.Randoms;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
@@ -13,8 +14,17 @@ public class Car {
     private final String name;
     private int count;
 
-    public void going(){
+    private void going(){
         this.count++;
+    }
+
+    public void randomGoing (){
+        int randomValue = Randoms.pickNumberInRange(0, 9);; // 0 ~ 9 까지의 무작위 int 값 리턴
+        if(randomValue >=4) {
+            this.going();
+        }
+
+        System.out.println(this.render());
     }
 
     public String render(){

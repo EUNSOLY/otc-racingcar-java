@@ -14,29 +14,17 @@ import java.util.Optional;
 // 메서드 : 입력 값 받기, 값 반환 Getter
 @Getter
 public class Input {
-    private final List<String> carNames  = new ArrayList<>();
-    private int playCount;
-
-    public void userInput (){
+    public static GameRequestDto userInput (){
+        GameRequestDto.GameRequestDtoBuilder gameRequestDtoBuilder = GameRequestDto.builder();
         System.out.println("경주할 자동차 이름을 입력하세요.(이름은 쉼표(,) 기준으로 구분");
         String userInputCarNames = Console.readLine();// 줄 바꿈 문자를 제외 나머지 부분 반환
-        carNames.addAll(Arrays.stream(userInputCarNames.replace(" ", "").split(",")).toList());
-
-        for (String name : this.carNames) {
-            if (name.length() > 5) {
-                throw new IllegalArgumentException("자동차 이름은 5글자 이하만 가능합니다.");
-            }
-        }
-
+        gameRequestDtoBuilder.cars(userInputCarNames);
+//
         System.out.println("시도할 회수는 몇회인가요?");
         String userInputCount = Console.readLine();
 
-        if(userInputCount.matches("\\d+")){
-            playCount = Integer.parseInt(userInputCount);
-        }else{
-            throw new IllegalArgumentException("시도 회수는 숫자로만 입력해주세요.");
-        }
+        gameRequestDtoBuilder.playCount(userInputCount);
 
-        System.out.println(" ");
+        return gameRequestDtoBuilder.build();
     }
 }
