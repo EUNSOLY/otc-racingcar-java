@@ -1,10 +1,15 @@
-package lotto.view;
+package lotto;
 
 public class LottoApplication {
     public static void main(String[] args) {
         // TODO: 프로그램 구현
-
         // 전체 흐름 : LottoController
+
+        // 객체 :
+        // 1. 로또 :
+        // 2. 로또발행기 :
+        // 3. inputView :
+        // 4.
         // inputView: 사용자한테 구입금액을 입력 받는다.
         // inputView: 사용자한테 지난주 당첨 번호 6개(쉼표로 구분, 중복없는 1 ~ 45 사이 값) 입력 받는다.
         // inputView: 사용자한테 보너스 번호 1개를 입력 받는다. (당첨 번호와 중복 될 수 없음)
