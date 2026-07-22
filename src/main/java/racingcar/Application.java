@@ -14,11 +14,11 @@ public class Application {
 
         // 2. 자동차 리스트를 생성한다.
         List<Car> cars = carNames.stream()
-                .map(name->new Car(name,0))
+                .map(name -> new Car(name, 0))
                 .toList();
 
         // 3. 입력한 값을 토대로 Player 객체를 생성한다.
-        Player player = new Player(cars,playCount);// (자동차 인스턴스, 실행횟수를 생성 시 고정값으로 적용)
+        Player player = new Player(cars, playCount);// (자동차 인스턴스, 실행횟수를 생성 시 고정값으로 적용)
 
         System.out.println("실행 결과");
         // 4. 게임을 n번 실행하고 n번의 결과를 보여준다.
