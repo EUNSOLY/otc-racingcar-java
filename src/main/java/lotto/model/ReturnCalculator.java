@@ -16,7 +16,6 @@ public class ReturnCalculator {
         int bonusNum = winningResult.getBonusNumber();
 
         for (Lotto newLotto : lotto.getLottoGroup()) {
-            System.out.println(newLotto.getLotto());
             long winningNumberCount = newLotto.getLotto().stream()
                     .filter(winningLotto::contains)
                     .count();

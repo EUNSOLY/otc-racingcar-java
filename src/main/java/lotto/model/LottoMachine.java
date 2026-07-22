@@ -17,7 +17,6 @@ public class LottoMachine {
         buyLottos(amount);
     }
 
-
 //    private void buyLottos(String amount) {
 //        int count = Integer.parseInt(amount) / LOTTO_AMOUNT;
 //        for (int i = 0; i < count; i++) {

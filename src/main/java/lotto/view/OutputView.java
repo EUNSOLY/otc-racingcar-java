@@ -30,11 +30,11 @@ public class OutputView {
             int count = rankIntegerEntry.getValue();
 
             if (rank.getWinningNumberCount() >= 3) {
-                System.out.printf("%s (%s원) - %s개%n", rank.getDescription(), decimalFormat.format(rank.getAmount()), decimalFormat.format(rank.getAmount()), count);
+                System.out.printf("%s (%s원) - %s개", rank.getDescription(), decimalFormat.format(rank.getAmount()), decimalFormat.format(rank.getAmount()), count);
             }
         });
 
-        System.out.printf("총 수익률은 %s%%입니다.%n", result.getRateReturnValue());
+        System.out.printf("총 수익률은 %s%%입니다.", result.getRateReturnValue());
 
     }
 }
