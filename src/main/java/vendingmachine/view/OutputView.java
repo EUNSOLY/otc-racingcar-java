@@ -21,6 +21,7 @@ public class OutputView {
             boolean end,
             Map<Coin, Integer> coinInteger
     ) {
+        System.out.println(" ");
         System.out.println("투입 금액: " + insertMoney + "원");
         if (end) {
             coinInventoryResultPrint(coinInteger, "잔돈", end);

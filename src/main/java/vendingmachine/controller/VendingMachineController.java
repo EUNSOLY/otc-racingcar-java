@@ -19,6 +19,7 @@ public class VendingMachineController {
         VendingMachine vendingMachine = new VendingMachine(coinManager, productManager);
 
         String readInsertedAmount = InputView.readInsertedAmount();
+
         vendingMachine.run(readInsertedAmount);
     }
 }
