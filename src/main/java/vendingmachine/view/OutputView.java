@@ -13,6 +13,7 @@ public class OutputView {
         System.out.println(fixText);
         coinInteger.forEach((key, value) ->
                 System.out.println(key.getAmount() + key.getUnit() + " - " + value + "개"));
+        System.out.println(" ");
     }
 
     public static void insertMoneyResultPrint(

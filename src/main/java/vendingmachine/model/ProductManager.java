@@ -1,17 +1,18 @@
 package vendingmachine.model;
 
+import lombok.Getter;
+
 import java.util.ArrayList;
 import java.util.List;
 
 public class ProductManager {
-    List<Product> products = new ArrayList<>();
+    @Getter
+    private final List<Product> products = new ArrayList<>();
 
-    public ProductManager(
-            String products
-    ) {
+    public ProductManager(String products) {
         this.extractTokens(products);
     }
-    
+
     private void extractTokens(String productString) {
         String[] firstString = productString.split(";");
         for (String s : firstString) {

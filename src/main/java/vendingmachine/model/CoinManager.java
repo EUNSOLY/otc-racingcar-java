@@ -12,6 +12,7 @@ import java.util.Map;
 
 
 public class CoinManager {
+    @Getter
     private final int totalAmount;
     private final List<Integer> coinAmounts = Arrays.stream(Coin.values()).map(Coin::getAmount).toList();
     @Getter
