@@ -4,6 +4,7 @@ import lombok.Getter;
 import vendingmachine.enums.Coin;
 import vendingmachine.util.ErrorMessage;
 import vendingmachine.util.Random;
+import vendingmachine.util.ValidNumber;
 
 import java.util.Arrays;
 import java.util.EnumMap;
@@ -20,7 +21,7 @@ public class CoinManager {
 
 
     public CoinManager(String totalAmount) {
-        if (!this.isValidNumber(totalAmount)) {
+        if (!ValidNumber.isValidNumber(totalAmount)) {
             throw ErrorMessage.of("자판기 보유 금액은 숫자를 입력해주세요");
         }
         this.totalAmount = Integer.parseInt(totalAmount);
@@ -39,11 +40,5 @@ public class CoinManager {
             coinInventory.put(Coin.from(coin), coinInventory.getOrDefault(Coin.from(coin), 0) + 1);
             tempTotalAmount -= coin;
         }
-    }
-
-
-    // 숫자만 들어올 수 있도록 검증
-    private boolean isValidNumber(String totalAmount) {
-        return totalAmount.matches("^[0-9]+$");
     }
 }

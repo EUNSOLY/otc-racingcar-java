@@ -13,7 +13,7 @@ public class OutputView {
         System.out.println(fixText);
         coinInteger.forEach((key, value) ->
                 System.out.println(key.getAmount() + key.getUnit() + " - " + value + "개"));
-        System.out.println(" ");
+
     }
 
     public static void insertMoneyResultPrint(
@@ -21,7 +21,6 @@ public class OutputView {
             boolean end,
             Map<Coin, Integer> coinInteger
     ) {
-        System.out.println(" ");
         System.out.println("투입 금액: " + insertMoney + "원");
         if (end) {
             coinInventoryResultPrint(coinInteger, "잔돈", end);

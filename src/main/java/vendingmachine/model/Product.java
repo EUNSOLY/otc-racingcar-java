@@ -3,6 +3,7 @@ package vendingmachine.model;
 
 import lombok.Getter;
 import vendingmachine.util.ErrorMessage;
+import vendingmachine.util.ValidNumber;
 
 @Getter
 public class Product {
@@ -26,12 +27,9 @@ public class Product {
     }
 
     public boolean isValidValue(String productAmount, String productCount) {
-        return this.isValidNumber(productAmount) && this.isValidNumber(productCount);
+        return ValidNumber.isValidNumber(productAmount) && ValidNumber.isValidNumber(productCount);
     }
 
-    private boolean isValidNumber(String productValue) {
-        return productValue.matches("^[0-9]+$");
-    }
 
     @Override
     public String toString() {
