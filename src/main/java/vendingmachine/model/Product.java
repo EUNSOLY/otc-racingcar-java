@@ -2,16 +2,36 @@ package vendingmachine.model;
 
 
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
+import vendingmachine.util.ErrorMessage;
 
 @Getter
-@RequiredArgsConstructor
 public class Product {
     private final String name;
     private final int amount;
     private final int count;
 
-    // Getter, 필수생성자 Lombok 생략
+    // Getter Lombok 생략
+
+    public Product(
+            String name,
+            String amount,
+            String count
+    ) {
+        if (!this.isValidValue(amount, count)) {
+            throw ErrorMessage.of("숫자를 입력해주세요.");
+        }
+        this.name = name;
+        this.amount = Integer.parseInt(amount);
+        this.count = Integer.parseInt(count);
+    }
+
+    public boolean isValidValue(String productAmount, String productCount) {
+        return this.isValidNumber(productAmount) && this.isValidNumber(productCount);
+    }
+
+    private boolean isValidNumber(String productValue) {
+        return productValue.matches("^[0-9]+$");
+    }
 
     @Override
     public String toString() {
