@@ -18,7 +18,7 @@ public class Product {
             String count
     ) {
         if (!this.isValidValue(amount, count)) {
-            throw ErrorMessage.of("숫자를 입력해주세요.");
+            throw ErrorMessage.of("가격과 수량은 숫자로만 입력이 가능합니다.");
         }
         this.name = name;
         this.amount = Integer.parseInt(amount);

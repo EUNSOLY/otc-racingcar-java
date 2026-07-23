@@ -1,23 +1,26 @@
 package vendingmachine.model;
 
+import lombok.Getter;
 import vendingmachine.enums.Coin;
 import vendingmachine.util.ErrorMessage;
 import vendingmachine.util.Random;
 
 import java.util.Arrays;
-import java.util.HashMap;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+
 
 public class CoinManager {
     private final int totalAmount;
     private final List<Integer> coinAmounts = Arrays.stream(Coin.values()).map(Coin::getAmount).toList();
-    private Map<Coin, Integer> coinInventory = new HashMap<>();
+    @Getter
+    private Map<Coin, Integer> coinInventory = new EnumMap<>(Coin.class);
 
 
     public CoinManager(String totalAmount) {
         if (!this.isValidNumber(totalAmount)) {
-            throw ErrorMessage.of("숫자를 입력해주세요.");
+            throw ErrorMessage.of("자판기 보유 금액은 숫자를 입력해주세요");
         }
         this.totalAmount = Integer.parseInt(totalAmount);
         this.createRandomCoin();
