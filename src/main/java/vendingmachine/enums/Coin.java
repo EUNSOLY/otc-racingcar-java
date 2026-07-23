@@ -17,5 +17,13 @@ public enum Coin {
 
     int amount;
 
+    public static Coin from(int amount) {
+        for (Coin coin : values()) {
+            if (coin.getAmount() == amount) {
+                return coin;
+            }
+        }
+        throw new IllegalArgumentException("존재하지 않는 코인 금액입니다: " + amount);
+    }
 }
 
